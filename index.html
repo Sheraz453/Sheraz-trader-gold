@@ -55,3 +55,4 @@ let t=setInterval(()=>{scanText.innerText=steps[i++];if(i>=steps.length){clearIn
 let up=Math.random()>.5,rsi=up?58+Math.floor(Math.random()*18):24+Math.floor(Math.random()*18);
 result.innerHTML=`<span style="color:${up?'#00e676':'#ff1744'}">${up?'UP ↑ CALL':'DOWN ↓ PUT'}</span><br><small>${pair.value} | ${tf}<br>${strategy.value}<br>RSI: ${rsi} | MACD: ${up?'Bullish':'Bearish'} | EMA: ${up?'Up Trend':'Down Trend'}<br>Confidence: ${82+Math.floor(Math.random()*14)}%</small>`}},700)}
 </script></body></html>
+<link rel="manifest" href="manifest.json">
