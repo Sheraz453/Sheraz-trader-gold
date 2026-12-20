@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHERAZ TRADER GOLD</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#000;color:#fff;padding:14px;background:radial-gradient(circle at top,#2a1e00,#000 60%)}
+.logo{text-align:center;font-size:32px;font-weight:900;color:#ffd700;text-shadow:0 0 18px #b8860b}
+.logo span{color:#fff}.sub{text-align:center;color:#d4af37;letter-spacing:4px;font-size:11px;margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px}
+.box,.card{background:#111;border:1px solid #8a6d00;border-radius:12px;padding:10px;text-align:center;box-shadow:0 0 12px #332600}
+.box small{color:#c9a227;font-size:9px}.box div{color:#ffd700;font-weight:bold;margin-top:4px}
+.card{text-align:left;margin-top:10px}label{color:#d4af37;font-size:11px}
+select,button{width:100%;padding:12px;margin-top:6px;border-radius:10px;border:1px solid #8a6d00;background:#0a0a0a;color:#fff;font-weight:bold}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.on{background:linear-gradient(90deg,#b8860b,#ffd700)!important;color:#000}
+.tf{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.circle{width:175px;height:175px;border-radius:50%;border:4px solid #ffd700;margin:18px auto;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 40px #b8860b;animation:p 1.2s infinite alternate;background:#0d0a00}
+@keyframes p{from{transform:scale(.97)}to{transform:scale(1.03)}}
+#gen{background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b);color:#000;font-size:17px;border:none}
+#result{text-align:center;font-size:22px;font-weight:900;margin-top:12px;line-height:1.5}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}.nav button{font-size:11px}
+.note{color:#887711;font-size:10px;text-align:center;margin-top:10px}
+</style></head><body>
+<div class="logo">SHERAZ <span>TRADER</span></div>
+<div class="sub">👑 GOLD VIP ENTRIES 👑</div>
+<div class="grid">
+<div class="box"><small>LIVE SCANS</small><div>1,284</div></div>
+<div class="box"><small>ACCURACY</small><div>89.8%</div></div>
+<div class="box"><small>VIP USERS</small><div>2,217</div></div>
+<div class="box"><small>PING</small><div id="ping">12ms</div></div></div>
+<div class="card"><div class="row">
+<button id="otc" class="on" onclick="setMarket('OTC')">OTC Market</button>
+<button id="live" onclick="setMarket('LIVE')">Live Market</button></div>
+<label>Select Platform</label><select><option>Quotex</option></select>
+<label>Select Pair</label><select id="pair"></select>
+<label>Premium Strategy</label><select id="strategy">
+<option>👑 RSI + MACD + EMA Pro</option><option>👑 Price Action Sniper</option>
+<option>👑 Support Resistance Breakout</option><option>👑 Candle Confirmation VIP</option>
+<option>👑 Trend Following Master</option><option>👑 Reversal King Strategy</option></select>
+<label>3 Best Indicators</label><select><option>RSI (14) + MACD + EMA (9/21)</option></select>
+<label>Timeframe</label><div class="tf" id="tfs"></div></div>
+<div class="circle"><div><b style="color:#ffd700">LIVE<br>SCANNING</b><br><small id="scanText">Market Ready</small></div></div>
+<button id="gen" onclick="signal()">👑 Generate Signal</button>
+<div id="result"></div>
+<div class="nav"><button>Dashboard</button><button>History</button><button>Analytics</button><button>Settings</button></div>
+<div class="note">Demo testing ke liye hai. Trading me risk hota hai.</div>
+<script>
+let market='OTC',tf='1m';
+const otcPairs=['USD/BDT (OTC)','USD/INR (OTC)','USD/PKR (OTC)','EUR/USD (OTC)','GBP/USD (OTC)','USD/JPY (OTC)','AUD/USD (OTC)','USD/CAD (OTC)','EUR/GBP (OTC)','USD/CHF (OTC)','NZD/USD (OTC)','EUR/JPY (OTC)','GBP/JPY (OTC)','USD/BRL (OTC)','USD/MXN (OTC)','USD/TRY (OTC)','USD/ZAR (OTC)','USD/EGP (OTC)','USD/NGN (OTC)','USD/IDR (OTC)','Gold (OTC)','Silver (OTC)','Bitcoin (OTC)','Ethereum (OTC)'];
+const livePairs=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','EUR/GBP','USD/CHF','NZD/USD','EUR/JPY','GBP/JPY','Gold','Silver','Bitcoin','Ethereum','Crude Oil'];
+function fill(){pair.innerHTML=(market=='OTC'?otcPairs:livePairs).map(x=>`<option>${x}</option>`).join('')}
+function setMarket(m){market=m;otc.className=m=='OTC'?'on':'';live.className=m=='LIVE'?'on':'';fill()}
+['5s','10s','15s','30s','1m'].forEach(x=>{let b=document.createElement('button');b.innerText=x;if(x=='1m')b.className='on';b.onclick=()=>{tf=x;document.querySelectorAll('#tfs button').forEach(y=>y.className='');b.className='on'};tfs.appendChild(b)});
+fill();setInterval(()=>{ping.innerText=(8+Math.floor(Math.random()*15))+'ms'},2000);
+function signal(){result.innerHTML='';let steps=['RSI Check...','MACD Check...','EMA Trend...','Candle Confirm...'],i=0;
+let t=setInterval(()=>{scanText.innerText=steps[i++];if(i>=steps.length){clearInterval(t);scanText.innerText='Signal Ready';
+let up=Math.random()>.5,rsi=up?58+Math.floor(Math.random()*18):24+Math.floor(Math.random()*18);
+result.innerHTML=`<span style="color:${up?'#00e676':'#ff1744'}">${up?'UP ↑ CALL':'DOWN ↓ PUT'}</span><br><small>${pair.value} | ${tf}<br>${strategy.value}<br>RSI: ${rsi} | MACD: ${up?'Bullish':'Bearish'} | EMA: ${up?'Up Trend':'Down Trend'}<br>Confidence: ${82+Math.floor(Math.random()*14)}%</small>`}},700)}
+</script></body></html>
