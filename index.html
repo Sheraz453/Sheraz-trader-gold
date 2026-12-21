@@ -145,5 +145,29 @@ for(var i=0;i<bs.length;i++){var t=bs[i].innerText.toUpperCase();
 if(t.includes("GENERATE")||t.includes("ANALYZE")){bs[i].click();break}}
 };
 })();
+</script><script>
+(function(){
+function fix(){
+var box=document.getElementById("sigBox");
+if(!box||box.style.display!=="flex")return;
+var sels=document.querySelectorAll("select"),market="",tf="",platform="";
+sels.forEach(function(s){
+var t=s.options[s.selectedIndex].text;
+var all="";for(var i=0;i<s.options.length;i++)all+=s.options[i].text+" ";
+if(/quotex|pocket/i.test(all))platform=t;
+else if(/sec|min|hour/i.test(all))tf=t;
+else market=t;
+});
+if(market)document.getElementById("sigPair").innerText=market;
+function setBox(id,label,val){
+var el=document.getElementById(id);if(!el)return;
+el.parentElement.children[0].innerText=label;el.innerText=val;
+}
+setBox("sigEntry","TRADE TIME",tf||"--");
+setBox("sigTime","MARKET",market||"--");
+setBox("sigMkt","PLATFORM",platform||"--");
+}
+setInterval(fix,250);
+})();
 </script></body></html>
 <link rel="manifest" href="manifest.json">
