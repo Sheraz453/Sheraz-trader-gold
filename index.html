@@ -92,5 +92,58 @@ window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})},600)}
 },70);
 },true);
 })();
+</script><div id="sigBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:10000;align-items:center;justify-content:center;font-family:Arial">
+<div style="width:90%;max-width:390px;background:#0d0d0d;border:2px solid #d4af37;border-radius:24px;padding:22px;text-align:center;color:#fff;box-shadow:0 0 35px #d4af37;position:relative">
+<div onclick="document.getElementById('sigBox').style.display='none'" style="position:absolute;top:12px;right:16px;color:#ffd700;font-size:20px">✕</div>
+<div style="color:#ffd700;font-size:13px;letter-spacing:2px">👑 VIP SIGNAL READY</div>
+<div style="display:inline-block;background:#2a2005;color:#ffd700;border:1px solid #d4af37;padding:3px 14px;border-radius:20px;font-size:11px;margin-top:8px">AI SIGNAL</div>
+<h2 id="sigPair" style="margin:12px 0 2px;font-size:28px">GOLD</h2>
+<div style="color:#aaa;font-size:12px">● SHERAZ GOLD MARKET</div>
+<div id="sigCircle" style="width:135px;height:135px;margin:20px auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:bold;color:#fff">↑</div>
+<div id="sigDir" style="font-size:52px;font-weight:bold;line-height:1">UP</div>
+<div id="sigCall" style="letter-spacing:3px;font-size:13px;margin-top:6px">CALL - HIGHER</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:20px">
+<div style="background:#1c1c1c;border:1px solid #444;border-radius:12px;padding:10px 4px"><div style="font-size:10px;color:#aaa">ENTRY</div><b id="sigEntry">NOW</b></div>
+<div style="background:#1c1c1c;border:1px solid #444;border-radius:12px;padding:10px 4px"><div style="font-size:10px;color:#aaa">SIGNAL TIME</div><b id="sigTime">--:--</b></div>
+<div style="background:#1c1c1c;border:1px solid #444;border-radius:12px;padding:10px 4px"><div style="font-size:10px;color:#aaa">MARKET</div><b id="sigMkt">GOLD</b></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+<button id="sigNew" style="background:#222;color:#fff;border:1px solid #666;padding:14px;border-radius:14px;font-weight:bold">NEW SIGNAL</button>
+<button onclick="document.getElementById('sigBox').style.display='none'" style="background:linear-gradient(#ffe27a,#d4af37);color:#000;border:none;padding:14px;border-radius:14px;font-weight:bold">DONE</button>
+</div>
+<div style="font-size:10px;color:#888;margin-top:14px">TRADING INVOLVES RISK - NOT FINANCIAL ADVICE</div>
+</div></div>
+<script>
+(function(){
+var was=false;
+function show(){
+var txt=document.body.innerText.toUpperCase();
+var up=txt.lastIndexOf("UP"),dn=txt.lastIndexOf("DOWN");
+var isUp=up>=dn;
+var sel=document.querySelector("select");
+var pair=sel?sel.options[sel.selectedIndex].text:"GOLD (OTC)";
+document.getElementById("sigPair").innerText=pair;
+document.getElementById("sigMkt").innerText=pair.toUpperCase().includes("OTC")?"OTC":"REAL";
+var col=isUp?"#00e676":"#ff1744";
+var c=document.getElementById("sigCircle");
+c.innerText=isUp?"↑":"↓";c.style.background=col;c.style.boxShadow="0 0 45px "+col+", inset 0 0 25px rgba(0,0,0,.45)";c.style.border="5px solid "+col;
+var d=document.getElementById("sigDir");d.innerText=isUp?"⇈ UP ⇈":"⇊ DOWN ⇊";d.style.color=col;
+var call=document.getElementById("sigCall");call.innerText=isUp?"CALL - HIGHER":"PUT - LOWER";call.style.color=col;
+var now=new Date();document.getElementById("sigTime").innerText=now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+document.getElementById("sigBox").style.display="flex";
+}
+setInterval(function(){
+var s=document.getElementById("scanBox");if(!s)return;
+var open=s.style.display==="flex";
+if(open)was=true;
+if(was&&!open){was=false;setTimeout(show,400)}
+},200);
+document.getElementById("sigNew").onclick=function(){
+document.getElementById("sigBox").style.display="none";
+var bs=document.querySelectorAll("button");
+for(var i=0;i<bs.length;i++){var t=bs[i].innerText.toUpperCase();
+if(t.includes("GENERATE")||t.includes("ANALYZE")){bs[i].click();break}}
+};
+})();
 </script></body></html>
 <link rel="manifest" href="manifest.json">
