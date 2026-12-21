@@ -275,4 +275,50 @@ row.appendChild(b);
 pair.parentNode.insertBefore(row,pair);
 fill("All");
 })();
+</script><script>
+(function(){
+var btns=document.querySelectorAll("button"),gen=null;
+for(var i=0;i<btns.length;i++){if(btns[i].innerText.indexOf("GENERATE")>-1){gen=btns[i];break}}
+if(!gen)return;
+var MAP={"Bitcoin":"BTCUSDT","Ethereum":"ETHUSDT","Litecoin":"LTCUSDT","Ripple":"XRPUSDT","Solana":"SOLUSDT","Cardano":"ADAUSDT","Dogecoin":"DOGEUSDT","Polkadot":"DOTUSDT","Chainlink":"LINKUSDT","Avalanche":"AVAXUSDT","Polygon":"MATICUSDT","Tron":"TRXUSDT","Toncoin":"TONUSDT","Bitcoin Cash":"BCHUSDT","Cosmos":"ATOMUSDT","Near":"NEARUSDT","Uniswap":"UNIUSDT","Aptos":"APTUSDT","Arbitrum":"ARBUSDT","Sui":"SUIUSDT","Pepe":"PEPEUSDT"};
+var b=document.createElement("button");
+b.innerText="📊 REAL ANALYSIS (LIVE DATA)";
+b.style.cssText="width:100%;margin-top:12px;padding:18px;border:1.5px solid #d4af37;border-radius:22px;background:#0a0800;color:#ffd700;font-size:17px;font-weight:bold";
+var panel=document.createElement("div");
+panel.style.cssText="display:none;margin-top:12px;background:#0a0800;border:1px solid #8a6d1c;border-radius:20px;padding:16px;color:#eee;font-size:14px;line-height:1.9;text-align:left";
+gen.parentNode.insertBefore(panel,gen.nextSibling);
+gen.parentNode.insertBefore(b,gen.nextSibling);
+function ema(a,p){var k=2/(p+1),e=a[0];for(var i=1;i<a.length;i++)e=a[i]*k+e*(1-k);return e}
+function rsi(a){var g=0,l=0;for(var i=a.length-14;i<a.length;i++){var d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}if(l===0)return 100;return 100-(100/(1+g/l))}
+b.onclick=function(){
+var sels=document.querySelectorAll("select"),pair="";
+for(var i=0;i<sels.length;i++){if(sels[i].value.indexOf("/")>-1||MAP[sels[i].value.split(" ")[0]]){pair=sels[i].value;break}}
+var sym=null;
+for(var k in MAP){if(pair.indexOf(k)>-1&&pair.indexOf("OTC")===-1){sym=MAP[k];break}}
+panel.style.display="block";
+if(!sym){panel.innerHTML="⚠️ <b>Real analysis sirf Crypto (Real) pe hai.</b><br>Upar <b>Crypto</b> button dabao, phir Bitcoin ya Ethereum select karo.<br><span style='color:#aaa'>OTC ka live data Quotex bahar nahi deta, is liye wahan analysis mumkin nahi.</span>";return}
+panel.innerHTML="⏳ Live price aa rahi hai...";
+fetch("https://api.binance.com/api/v3/klines?symbol="+sym+"&interval=1m&limit=100")
+.then(function(r){return r.json()})
+.then(function(d){
+var c=d.map(function(x){return parseFloat(x[4])});
+var price=c[c.length-1],e9=ema(c.slice(-40),9),e21=ema(c.slice(-60),21);
+var r=rsi(c),macd=ema(c.slice(-60),12)-ema(c.slice(-60),26);
+var score=0,lines=[];
+if(e9>e21){score++;lines.push("✅ EMA Trend: UP")}else{score--;lines.push("🔻 EMA Trend: DOWN")}
+if(r>55&&r<70){score++;lines.push("✅ RSI "+r.toFixed(1)+": Buyers strong")}
+else if(r<45&&r>30){score--;lines.push("🔻 RSI "+r.toFixed(1)+": Sellers strong")}
+else if(r>=70){score--;lines.push("⚠️ RSI "+r.toFixed(1)+": Overbought, upar risk")}
+else if(r<=30){score++;lines.push("⚠️ RSI "+r.toFixed(1)+": Oversold, neeche risk")}
+else lines.push("➖ RSI "+r.toFixed(1)+": Neutral");
+if(macd>0){score++;lines.push("✅ MACD: Positive")}else{score--;lines.push("🔻 MACD: Negative")}
+var verdict,vc;
+if(score>=2){verdict="🟢 CALL (UP)";vc="#00e676"}
+else if(score<=-2){verdict="🔴 PUT (DOWN)";vc="#ff5252"}
+else{verdict="🟡 NO TRADE";vc="#ffd700"}
+panel.innerHTML="<b style='color:#ffd700'>"+pair+"</b> · Live Price: <b>"+price+"</b><br>"+lines.join("<br>")+"<div style='text-align:center;font-size:26px;font-weight:bold;color:"+vc+";margin-top:10px'>"+verdict+"</div><div style='text-align:center;color:#aaa;font-size:12px'>Score: "+score+" / 3 · NO TRADE aaye to trade mat lo, yahi accuracy hai</div>";
+})
+.catch(function(){panel.innerHTML="❌ Live data nahi aaya, internet check karke dobara dabao."});
+};
+})();
 </script></html>
