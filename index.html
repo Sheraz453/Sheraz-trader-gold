@@ -389,5 +389,14 @@ old.style.display="none";
 old.style.visibility="hidden";
 }
 },1);
+</script><script>
+setInterval(function(){
+var old=document.getElementById("sigBox");
+if(!old)return;
+old.style.setProperty("opacity","0","important");
+old.style.setProperty("visibility","hidden","important");
+old.style.setProperty("pointer-events","none","important");
+old.style.setProperty("z-index","-1","important");
+},1);
 </script></body></html>
 <link rel="manifest" href="manifest.json">
