@@ -274,5 +274,25 @@ setBox("sigTime","MARKET",market||"--");
 setBox("sigMkt","PLATFORM",platform||"--");
 },20);
 })();
+</script><script>
+(function(){
+var endAt=0,wasOpen=false;
+setInterval(function(){
+var box=document.getElementById("sigBox");if(!box)return;
+var open=box.style.display==="flex";
+if(open&&!wasOpen){
+var m=document.body.innerText.match(/\|\s*(\d+)\s*([sm])\b/i);
+var sec=m?(m[2].toLowerCase()==="m"?parseInt(m[1])*60:parseInt(m[1])):60;
+endAt=Date.now()+sec*1000;
+}
+wasOpen=open;if(!open)return;
+var left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+var mm=String(Math.floor(left/60)).padStart(2,"0"),ss=String(left%60).padStart(2,"0");
+var el=document.getElementById("sigEntry");
+el.parentElement.children[0].innerText="TIME LEFT";
+el.innerText=mm+":"+ss;el.style.fontSize="18px";
+el.style.color=left<=5?"#ff1744":"#ffd700";
+},10);
+})();
 </script></body></html>
 <link rel="manifest" href="manifest.json">
