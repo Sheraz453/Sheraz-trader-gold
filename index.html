@@ -362,5 +362,20 @@ el.style.color=left<=5?"#ff1744":"#ffd700";
 }
 },100);
 })();
+</script><script>
+setInterval(function(){
+var f=document.getElementById("finalBox");
+var old=document.getElementById("sigBox");
+if(!f||!old)return;
+if(f.style.display==="flex"){
+f.style.zIndex="999999";
+old.style.setProperty("display","none","important");
+old.style.visibility="hidden";
+old.style.zIndex="1";
+}else{
+old.style.removeProperty("display");
+old.style.visibility="visible";
+}
+},10);
 </script></body></html>
 <link rel="manifest" href="manifest.json">
