@@ -235,4 +235,44 @@ setTimeout(function(){document.getElementById("licBox").style.display="none"},70
 m.style.color="#ff5252";m.innerText="✕ Invalid License Key";
 }
 }
+</script><script>
+(function(){
+var sels=document.querySelectorAll("select"),pair=null;
+for(var i=0;i<sels.length;i++){if(sels[i].innerText.indexOf("USD/BDT")>-1){pair=sels[i];break}}
+if(!pair)return;
+var DATA={
+"Real Market":["EUR/USD","GBP/USD","USD/JPY","AUD/USD","USD/CAD","USD/CHF","NZD/USD","EUR/GBP","EUR/JPY","GBP/JPY","EUR/AUD","GBP/AUD","AUD/JPY","EUR/CAD","GBP/CAD","AUD/CAD","CAD/JPY","CHF/JPY","EUR/CHF","GBP/CHF","AUD/CHF","NZD/JPY","USD/SGD","USD/HKD","USD/ZAR","USD/MXN","USD/TRY","USD/INR","USD/PKR","USD/BDT","USD/IDR","USD/PHP","USD/VND","USD/THB","USD/MYR","USD/KRW","USD/CNY","USD/BRL","USD/ARS","USD/NGN","USD/KES","USD/EGP","USD/DZD","USD/MAD"],
+"OTC Market":["EUR/USD (OTC)","GBP/USD (OTC)","USD/JPY (OTC)","AUD/USD (OTC)","USD/CAD (OTC)","USD/CHF (OTC)","NZD/USD (OTC)","EUR/GBP (OTC)","EUR/JPY (OTC)","GBP/JPY (OTC)","EUR/AUD (OTC)","GBP/AUD (OTC)","AUD/JPY (OTC)","EUR/CAD (OTC)","GBP/CAD (OTC)","AUD/CAD (OTC)","CAD/JPY (OTC)","CHF/JPY (OTC)","EUR/CHF (OTC)","GBP/CHF (OTC)","AUD/CHF (OTC)","NZD/JPY (OTC)","USD/BDT (OTC)","USD/PKR (OTC)","USD/INR (OTC)","USD/IDR (OTC)","USD/PHP (OTC)","USD/VND (OTC)","USD/THB (OTC)","USD/MYR (OTC)","USD/SGD (OTC)","USD/ZAR (OTC)","USD/MXN (OTC)","USD/TRY (OTC)","USD/NGN (OTC)","USD/KES (OTC)","USD/EGP (OTC)","USD/DZD (OTC)","USD/MAD (OTC)","USD/ARS (OTC)","USD/BRL (OTC)","USD/COP (OTC)","USD/PEN (OTC)","USD/CLP (OTC)"],
+"Crypto":["Bitcoin (BTC/USD)","Ethereum (ETH/USD)","Litecoin (LTC/USD)","Ripple (XRP/USD)","Solana (SOL/USD)","Cardano (ADA/USD)","Dogecoin (DOGE/USD)","Polkadot (DOT/USD)","Chainlink (LINK/USD)","Avalanche (AVAX/USD)","Polygon (MATIC/USD)","Shiba Inu (SHIB/USD)","Tron (TRX/USD)","Toncoin (TON/USD)","Bitcoin Cash (BCH/USD)","Ethereum Classic (ETC/USD)","Cosmos (ATOM/USD)","Near Protocol (NEAR/USD)","Uniswap (UNI/USD)","Aptos (APT/USD)","Arbitrum (ARB/USD)","Optimism (OP/USD)","Injective (INJ/USD)","Sui (SUI/USD)","Pepe (PEPE/USD)","Bitcoin (OTC)","Ethereum (OTC)","Litecoin (OTC)","Ripple (OTC)","Solana (OTC)","Dogecoin (OTC)","Cardano (OTC)","Toncoin (OTC)"],
+"Stocks":["Apple","Microsoft","Amazon","Google","Meta (Facebook)","Tesla","Netflix","Nvidia","AMD","Intel","Boeing","McDonald's","Coca-Cola","PepsiCo","Nike","Visa","Mastercard","PayPal","Adobe","Salesforce","Oracle","IBM","Disney","Walmart","Alibaba","Baidu","Pfizer","Johnson & Johnson","Exxon Mobil","Chevron","Goldman Sachs","JPMorgan","Bank of America","American Express","Starbucks","Airbnb","Uber","Spotify","Apple (OTC)","Microsoft (OTC)","Amazon (OTC)","Google (OTC)","Meta (OTC)","Tesla (OTC)","Netflix (OTC)","Nvidia (OTC)","McDonald's (OTC)","Boeing (OTC)"],
+"Commodities":["Gold","Silver","Crude Oil (WTI)","Brent Oil","Natural Gas","Copper","Platinum","Palladium","Aluminium","Zinc","Nickel","Corn","Wheat","Soybean","Coffee","Sugar","Cocoa","Cotton","Gold (OTC)","Silver (OTC)","Crude Oil (OTC)","Brent Oil (OTC)","Natural Gas (OTC)"]
+};
+function fill(cat){
+pair.innerHTML="";
+if(cat==="All"){
+for(var g in DATA){
+var og=document.createElement("optgroup");og.label="★ "+g;
+DATA[g].forEach(function(p){var o=document.createElement("option");o.text=p;o.value=p;og.appendChild(o)});
+pair.appendChild(og);
+}
+}else{
+DATA[cat].forEach(function(p){var o=document.createElement("option");o.text=p;o.value=p;pair.appendChild(o)});
+}
+}
+var row=document.createElement("div");
+row.style.cssText="display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px";
+["All","Real Market","OTC Market","Crypto","Stocks","Commodities"].forEach(function(c,idx){
+var b=document.createElement("button");b.innerText=c;
+b.style.cssText="flex:1;min-width:30%;padding:11px 4px;border-radius:14px;border:1px solid #8a6d1c;background:#0a0800;color:#ffd700;font-weight:bold;font-size:13px";
+if(idx===0){b.style.background="linear-gradient(#f3d97b,#d4af37)";b.style.color="#000"}
+b.onclick=function(){
+row.querySelectorAll("button").forEach(function(x){x.style.background="#0a0800";x.style.color="#ffd700"});
+b.style.background="linear-gradient(#f3d97b,#d4af37)";b.style.color="#000";
+fill(c);
+};
+row.appendChild(b);
+});
+pair.parentNode.insertBefore(row,pair);
+fill("All");
+})();
 </script></html>
