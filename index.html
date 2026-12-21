@@ -195,5 +195,41 @@ setBox("sigMkt","PLATFORM",platform||"--");
 }
 setInterval(fix2,150);
 })();
+</script><script>
+(function(){
+var tfSec=60,endAt=0,wasOpen=false;
+function parseTf(t){
+t=t.trim().toLowerCase();
+var n=parseInt(t);if(!n)return 0;
+return t.includes("m")?n*60:n;
+}
+document.addEventListener("click",function(e){
+var b=e.target.closest("button");if(!b)return;
+var t=b.innerText.trim();
+if(/^\d+\s*[sm]$/i.test(t))tfSec=parseTf(t);
+},true);
+function detect(){
+var bs=document.querySelectorAll("button");
+for(var i=0;i<bs.length;i++){
+var t=bs[i].innerText.trim();
+if(!/^\d+\s*[sm]$/i.test(t))continue;
+var bg=getComputedStyle(bs[i]).backgroundColor;
+if(bg&&bg!=="rgba(0, 0, 0, 0)"&&bg!=="transparent"){tfSec=parseTf(t);return}
+}
+}
+setInterval(function(){
+var box=document.getElementById("sigBox");if(!box)return;
+var open=box.style.display==="flex";
+if(open&&!wasOpen){detect();endAt=Date.now()+tfSec*1000}
+wasOpen=open;if(!open)return;
+var left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+var m=String(Math.floor(left/60)).padStart(2,"0");
+var s=String(left%60).padStart(2,"0");
+var el=document.getElementById("sigEntry");
+el.parentElement.children[0].innerText="TIME LEFT";
+el.innerText=m+":"+s;el.style.fontSize="18px";
+el.style.color=left<=5?"#ff1744":"#ffd700";
+},100);
+})();
 </script></body></html>
 <link rel="manifest" href="manifest.json">
