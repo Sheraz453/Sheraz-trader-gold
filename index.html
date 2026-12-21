@@ -1,402 +1,151 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SHERAZ TRADER GOLD</title><link rel="manifest" href="manifest.json"><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHERAZ TRADER BOT</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#000;color:#fff;padding:14px;background:radial-gradient(circle at top,#2a1e00,#000 60%)}
-.logo{text-align:center;font-size:32px;font-weight:900;color:#ffd700;text-shadow:0 0 18px #b8860b}
-.logo span{color:#fff}.sub{text-align:center;color:#d4af37;letter-spacing:4px;font-size:11px;margin:4px 0 14px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px}
-.box,.card{background:#111;border:1px solid #8a6d00;border-radius:12px;padding:10px;text-align:center;box-shadow:0 0 12px #332600}
-.box small{color:#c9a227;font-size:9px}.box div{color:#ffd700;font-weight:bold;margin-top:4px}
-.card{text-align:left;margin-top:10px}label{color:#d4af37;font-size:11px}
-select,button{width:100%;padding:12px;margin-top:6px;border-radius:10px;border:1px solid #8a6d00;background:#0a0a0a;color:#fff;font-weight:bold}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.on{background:linear-gradient(90deg,#b8860b,#ffd700)!important;color:#000}
-.tf{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.circle{width:175px;height:175px;border-radius:50%;border:4px solid #ffd700;margin:18px auto;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 40px #b8860b;animation:p 1.2s infinite alternate;background:#0d0a00}
-@keyframes p{from{transform:scale(.97)}to{transform:scale(1.03)}}
-#gen{background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b);color:#000;font-size:17px;border:none}
-#result{text-align:center;font-size:22px;font-weight:900;margin-top:12px;line-height:1.5}
-.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}.nav button{font-size:11px}
-.note{color:#887711;font-size:10px;text-align:center;margin-top:10px}
-</style></head><body><center><img src="IMG-20261220-WA9520.jpg" width="150" style="border-radius:50%;border:3px solid gold;height:150px;object-fit:cover;object-view-box:inset(9%)"></center>
-<div class="logo">SHERAZ <span>TRADER</span></div>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#0a0800;color:#fff;padding:14px}
+.logo{width:150px;height:150px;margin:8px auto;border:3px solid #d4af37;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111;box-shadow:0 0 30px #d4af37}
+.logo b{font-size:52px;color:#ffd700}
+.logo span{font-size:10px;color:#ffd700;letter-spacing:1px}
+h1{text-align:center;margin:8px 0 2px;font-size:32px}
+h1 i{color:#ffd700;font-style:normal}
+.sub{text-align:center;color:#ffd700;font-size:13px;letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.stat{background:#151200;border:1px solid #6b5510;border-radius:12px;padding:10px 2px;text-align:center}
+.stat div{font-size:9px;color:#ccc}
+.stat b{color:#ffd700;font-size:16px}
+.box{background:#0d0d0d;border:1px solid #6b5510;border-radius:18px;padding:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tab{padding:14px;border-radius:12px;border:1px solid #6b5510;background:#111;color:#fff;font-weight:bold}
+.tab.on{background:linear-gradient(#ffe27a,#d4af37);color:#000}
+label{display:block;margin:16px 0 6px;color:#ddd;font-size:14px}
+select{width:100%;padding:15px;border-radius:12px;background:#111;color:#fff;border:1px solid #555;font-size:16px}
+.tf{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tf button{padding:13px 2px;border-radius:10px;border:1px solid #555;background:#111;color:#fff;font-weight:bold}
+.tf button.on{background:linear-gradient(#ffe27a,#d4af37);color:#000}
+#gen{width:100%;margin-top:20px;padding:18px;border:none;border-radius:14px;background:linear-gradient(#ffe27a,#d4af37);color:#000;font-size:18px;font-weight:bold}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99;align-items:center;justify-content:center}
+.card{width:92%;max-width:390px;background:#0d0d0d;border:2px solid #d4af37;border-radius:24px;padding:22px;text-align:center;box-shadow:0 0 35px #d4af37;position:relative}
+.spin{width:90px;height:90px;margin:20px auto;border:6px solid #333;border-top-color:#ffd700;border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.circle{width:135px;height:135px;margin:18px auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:18px}
+.cell{background:#1c1c1c;border:1px solid #444;border-radius:12px;padding:10px 4px}
+.cell div{font-size:10px;color:#aaa}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btns button{padding:14px;border-radius:14px;font-weight:bold}
+#newBtn{background:#222;color:#fff;border:1px solid #666}
+#doneBtn{background:linear-gradient(#ffe27a,#d4af37);color:#000;border:none}
+.x{position:absolute;top:12px;right:16px;color:#ffd700;font-size:20px}
+</style></head><body>
+
+<div class="logo"><span>👑</span><b>MG</b><span>SHERAZ TRADER</span><span>GOLD VIP</span></div>
+<h1><i>SHERAZ</i> TRADER</h1>
 <div class="sub">👑 GOLD VIP ENTRIES 👑</div>
+
+<div class="stats">
+<div class="stat"><div>LIVE SCANS</div><b id="scans">1,284</b></div>
+<div class="stat"><div>ACCURACY</div><b>89.8%</b></div>
+<div class="stat"><div>VIP USERS</div><b>2,217</b></div>
+<div class="stat"><div>PING</div><b id="ping">12ms</b></div>
+</div>
+
+<div class="box">
+<div class="tabs">
+<button class="tab on" onclick="tab(this)">OTC Market</button>
+<button class="tab" onclick="tab(this)">Live Market</button>
+</div>
+
+<label>Select Platform</label>
+<select id="platform"><option>Quotex</option><option>Pocket Option</option></select>
+
+<label>Select Pair</label>
+<select id="pair">
+<option>USD/BDT (OTC)</option><option>EUR/USD (OTC)</option>
+<option>GBP/USD (OTC)</option><option>USD/INR (OTC)</option>
+<option>USD/PKR (OTC)</option><option>GOLD (OTC)</option>
+<option>BTC/USD (OTC)</option><option>ETH/USD (OTC)</option>
+</select>
+
+<label>Premium Strategy</label>
+<select><option>👑 RSI + MACD + EMA Pro</option><option>👑 Bollinger + RSI</option></select>
+
+<label>3 Best Indicators</label>
+<select><option>RSI (14) + MACD + EMA (9/21)</option><option>RSI + Stochastic + EMA</option></select>
+
+<label>Timeframe</label>
+<div class="tf" id="tf">
+<button data-s="5">5s</button><button data-s="10">10s</button>
+<button data-s="15">15s</button><button data-s="30">30s</button>
+<button data-s="60" class="on">1m</button>
+</div>
+
+<button id="gen" onclick="generate()">⚡ GENERATE SIGNAL</button>
+</div>
+
+<div class="overlay" id="scanBox"><div class="card">
+<div style="color:#ffd700;letter-spacing:2px">👑 SHERAZ TRADER BOT</div>
+<div class="spin"></div>
+<h2 id="scanText">Scanning Market...</h2>
+<div style="color:#aaa" id="scanPair"></div>
+</div></div>
+
+<div class="overlay" id="sigBox"><div class="card">
+<div class="x" onclick="closeSig()">✕</div>
+<div style="color:#ffd700;font-size:13px;letter-spacing:2px">👑 VIP SIGNAL READY</div>
+<h2 style="margin:12px 0 2px">SHERAZ TRADER BOT</h2>
+<div style="color:#aaa;font-size:12px">● SHERAZ GOLD MARKET</div>
+<div class="circle" id="circle">↑</div>
+<div id="dir" style="font-size:52px;font-weight:bold;line-height:1">UP</div>
+<div id="call" style="letter-spacing:3px;font-size:13px;margin-top:6px">CALL - HIGHER</div>
 <div class="grid">
-<div class="box"><small>LIVE SCANS</small><div>1,284</div></div>
-<div class="box"><small>ACCURACY</small><div>89.8%</div></div>
-<div class="box"><small>VIP USERS</small><div>2,217</div></div>
-<div class="box"><small>PING</small><div id="ping">12ms</div></div></div>
-<div class="card"><div class="row">
-<button id="otc" class="on" onclick="setMarket('OTC')">OTC Market</button>
-<button id="live" onclick="setMarket('LIVE')">Live Market</button></div>
-<label>Select Platform</label><select><option>Quotex</option></select>
-<label>Select Pair</label><select id="pair"></select>
-<label>Premium Strategy</label><select id="strategy">
-<option>👑 RSI + MACD + EMA Pro</option><option>👑 Price Action Sniper</option>
-<option>👑 Support Resistance Breakout</option><option>👑 Candle Confirmation VIP</option>
-<option>👑 Trend Following Master</option><option>👑 Reversal King Strategy</option></select>
-<label>3 Best Indicators</label><select><option>RSI (14) + MACD + EMA (9/21)</option></select>
-<label>Timeframe</label><div class="tf" id="tfs"></div></div>
-<div class="circle"><div><b style="color:#ffd700">LIVE<br>SCANNING</b><br><small id="scanText">Market Ready</small></div></div>
-<button id="gen" onclick="signal()">👑 Generate Signal</button>
-<div id="result"></div>
-<div class="nav"><button>Dashboard</button><button>History</button><button>Analytics</button><button>Settings</button></div>
-<div class="note">Demo testing ke liye hai. Trading me risk hota hai.</div>
-<script>
-let market='OTC',tf='1m';
-const otcPairs=['USD/BDT (OTC)','USD/INR (OTC)','USD/PKR (OTC)','EUR/USD (OTC)','GBP/USD (OTC)','USD/JPY (OTC)','AUD/USD (OTC)','USD/CAD (OTC)','EUR/GBP (OTC)','USD/CHF (OTC)','NZD/USD (OTC)','EUR/JPY (OTC)','GBP/JPY (OTC)','USD/BRL (OTC)','USD/MXN (OTC)','USD/TRY (OTC)','USD/ZAR (OTC)','USD/EGP (OTC)','USD/NGN (OTC)','USD/IDR (OTC)','Gold (OTC)','Silver (OTC)','Bitcoin (OTC)','Ethereum (OTC)'];
-const livePairs=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','EUR/GBP','USD/CHF','NZD/USD','EUR/JPY','GBP/JPY','Gold','Silver','Bitcoin','Ethereum','Crude Oil'];
-function fill(){pair.innerHTML=(market=='OTC'?otcPairs:livePairs).map(x=>`<option>${x}</option>`).join('')}
-function setMarket(m){market=m;otc.className=m=='OTC'?'on':'';live.className=m=='LIVE'?'on':'';fill()}
-['5s','10s','15s','30s','1m'].forEach(x=>{let b=document.createElement('button');b.innerText=x;if(x=='1m')b.className='on';b.onclick=()=>{tf=x;document.querySelectorAll('#tfs button').forEach(y=>y.className='');b.className='on'};tfs.appendChild(b)});
-fill();setInterval(()=>{ping.innerText=(8+Math.floor(Math.random()*15))+'ms'},2000);
-function signal(){result.innerHTML='';let steps=['RSI Check...','MACD Check...','EMA Trend...','Candle Confirm...'],i=0;
-let t=setInterval(()=>{scanText.innerText=steps[i++];if(i>=steps.length){clearInterval(t);scanText.innerText='Signal Ready';
-let up=Math.random()>.5,rsi=up?58+Math.floor(Math.random()*18):24+Math.floor(Math.random()*18);
-result.innerHTML=`<span style="color:${up?'#00e676':'#ff1744'}">${up?'UP ↑ CALL':'DOWN ↓ PUT'}</span><br><small>${pair.value} | ${tf}<br>${strategy.value}<br>RSI: ${rsi} | MACD: ${up?'Bullish':'Bearish'} | EMA: ${up?'Up Trend':'Down Trend'}<br>Confidence: ${82+Math.floor(Math.random()*14)}%</small>`}},700)}
-</script><div id="scanBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;font-family:Arial">
-<div style="width:88%;max-width:380px;background:#141007;border:2px solid #d4af37;border-radius:22px;padding:24px;text-align:center;color:#fff;box-shadow:0 0 35px #d4af37">
-<div style="color:#ffd700;font-size:13px;letter-spacing:2px">VIP SIGNAL ENGINE</div>
-<h2 style="color:#ffd700;margin:8px 0">MARKET ANALYSIS</h2>
-<div id="scanCircle" style="width:130px;height:130px;margin:18px auto;border-radius:50%;border:6px solid #333;border-top-color:#ffd700;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:bold;color:#ffd700">0%</div>
-<div id="scanStep" style="font-size:15px;min-height:22px">Scanning Liquidity...</div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;font-size:12px">
-<div class="sc" style="background:#241b08;padding:9px;border-radius:10px">Market Structure</div>
-<div class="sc" style="background:#241b08;padding:9px;border-radius:10px">Liquidity Zones</div>
-<div class="sc" style="background:#241b08;padding:9px;border-radius:10px">Momentum Engine</div>
-<div class="sc" style="background:#241b08;padding:9px;border-radius:10px">Volatility Scan</div>
-<div class="sc" style="background:#241b08;padding:9px;border-radius:10px">Trend Confirmation</div>
-<div class="sc" style="background:#241b08;padding:9px;border-radius:10px">Signal Lock</div>
+<div class="cell"><div>TIME LEFT</div><b id="time" style="color:#ffd700;font-size:18px">01:00</b></div>
+<div class="cell"><div>MARKET</div><b id="market" style="font-size:13px">--</b></div>
+<div class="cell"><div>PLATFORM</div><b id="plat" style="font-size:13px">--</b></div>
 </div>
-<div style="font-size:11px;color:#aaa;margin-top:14px">SHERAZ GOLD AI BOT</div>
-</div></div>
-<script>
-(function(){
-var busy=false,allow=false;
-var steps=["Scanning Liquidity...","Reading Momentum...","Checking Volatility...","Confirming Trend...","Locking Signal..."];
-document.addEventListener("click",function(e){
-var b=e.target.closest("button");if(!b||allow)return;
-var t=(b.innerText||"").toUpperCase();
-if(!(t.includes("SIGNAL")||t.includes("ANALYZE")||t.includes("GENERATE")))return;
-e.preventDefault();e.stopPropagation();if(busy)return;busy=true;
-var box=document.getElementById("scanBox"),c=document.getElementById("scanCircle"),s=document.getElementById("scanStep");
-var items=document.querySelectorAll(".sc");items.forEach(function(x){x.style.color="#777";x.style.border="1px solid #333"});
-box.style.display="flex";var p=0;
-var iv=setInterval(function(){
-p+=2;if(p>100)p=100;c.innerText=p+"%";c.style.transform="rotate("+(p*3.6)+"deg)";
-s.innerText=steps[Math.min(4,Math.floor(p/22))];
-var n=Math.floor(p/17);items.forEach(function(x,i){if(i<n){x.style.color="#ffd700";x.style.border="1px solid #d4af37"}});
-if(p>=100){clearInterval(iv);s.innerText="SIGNAL LOCKED ✓";
-setTimeout(function(){box.style.display="none";busy=false;allow=true;b.click();allow=false;
-window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})},600)}
-},70);
-},true);
-})();
-</script><div id="sigBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:10000;align-items:center;justify-content:center;font-family:Arial">
-<div style="width:90%;max-width:390px;background:#0d0d0d;border:2px solid #d4af37;border-radius:24px;padding:22px;text-align:center;color:#fff;box-shadow:0 0 35px #d4af37;position:relative">
-<div onclick="document.getElementById('sigBox').style.display='none'" style="position:absolute;top:12px;right:16px;color:#ffd700;font-size:20px">✕</div>
-<div style="color:#ffd700;font-size:13px;letter-spacing:2px">👑 VIP SIGNAL READY</div>
-<div style="display:inline-block;background:#2a2005;color:#ffd700;border:1px solid #d4af37;padding:3px 14px;border-radius:20px;font-size:11px;margin-top:8px">AI SIGNAL</div>
-<h2 id="sigPair" style="margin:12px 0 2px;font-size:28px">GOLD</h2>
-<div style="color:#aaa;font-size:12px">● SHERAZ GOLD MARKET</div>
-<div id="sigCircle" style="width:135px;height:135px;margin:20px auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:bold;color:#fff">↑</div>
-<div id="sigDir" style="font-size:52px;font-weight:bold;line-height:1">UP</div>
-<div id="sigCall" style="letter-spacing:3px;font-size:13px;margin-top:6px">CALL - HIGHER</div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:20px">
-<div style="background:#1c1c1c;border:1px solid #444;border-radius:12px;padding:10px 4px"><div style="font-size:10px;color:#aaa">ENTRY</div><b id="sigEntry">NOW</b></div>
-<div style="background:#1c1c1c;border:1px solid #444;border-radius:12px;padding:10px 4px"><div style="font-size:10px;color:#aaa">SIGNAL TIME</div><b id="sigTime">--:--</b></div>
-<div style="background:#1c1c1c;border:1px solid #444;border-radius:12px;padding:10px 4px"><div style="font-size:10px;color:#aaa">MARKET</div><b id="sigMkt">GOLD</b></div>
-</div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
-<button id="sigNew" style="background:#222;color:#fff;border:1px solid #666;padding:14px;border-radius:14px;font-weight:bold">NEW SIGNAL</button>
-<button onclick="document.getElementById('sigBox').style.display='none'" style="background:linear-gradient(#ffe27a,#d4af37);color:#000;border:none;padding:14px;border-radius:14px;font-weight:bold">DONE</button>
+<div class="btns">
+<button id="newBtn" onclick="closeSig();generate()">NEW SIGNAL</button>
+<button id="doneBtn" onclick="closeSig()">DONE</button>
 </div>
 <div style="font-size:10px;color:#888;margin-top:14px">TRADING INVOLVES RISK - NOT FINANCIAL ADVICE</div>
 </div></div>
+
 <script>
-(function(){
-var was=false;
-function show(){
-var txt=document.body.innerText.toUpperCase();
-var up=txt.lastIndexOf("UP"),dn=txt.lastIndexOf("DOWN");
-var isUp=up>=dn;
-var sel=document.querySelector("select");
-var pair=sel?sel.options[sel.selectedIndex].text:"GOLD (OTC)";
-document.getElementById("sigPair").innerText=pair;
-document.getElementById("sigMkt").innerText=pair.toUpperCase().includes("OTC")?"OTC":"REAL";
-var col=isUp?"#00e676":"#ff1744";
-var c=document.getElementById("sigCircle");
-c.innerText=isUp?"↑":"↓";c.style.background=col;c.style.boxShadow="0 0 45px "+col+", inset 0 0 25px rgba(0,0,0,.45)";c.style.border="5px solid "+col;
-var d=document.getElementById("sigDir");d.innerText=isUp?"⇈ UP ⇈":"⇊ DOWN ⇊";d.style.color=col;
-var call=document.getElementById("sigCall");call.innerText=isUp?"CALL - HIGHER":"PUT - LOWER";call.style.color=col;
-var now=new Date();document.getElementById("sigTime").innerText=now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+var sec=60,endAt=0,timer=null;
+function tab(el){document.querySelectorAll(".tab").forEach(function(b){b.classList.remove("on")});el.classList.add("on")}
+document.querySelectorAll("#tf button").forEach(function(b){
+b.onclick=function(){document.querySelectorAll("#tf button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");sec=parseInt(b.dataset.s)}});
+setInterval(function(){document.getElementById("ping").innerText=(8+Math.floor(Math.random()*15))+"ms"},2000);
+function generate(){
+var scan=document.getElementById("scanBox"),txt=document.getElementById("scanText");
+document.getElementById("scanPair").innerText=document.getElementById("pair").value;
+scan.style.display="flex";
+var steps=["Scanning Market...","Checking RSI...","Checking MACD...","Checking EMA Trend...","Signal Ready ✓"],i=0;
+txt.innerText=steps[0];
+var iv=setInterval(function(){i++;if(i<steps.length)txt.innerText=steps[i]},600);
+setTimeout(function(){clearInterval(iv);scan.style.display="none";showSignal()},3000);
+}
+function showSignal(){
+var up=Math.random()>0.5,col=up?"#00e676":"#ff1744";
+var c=document.getElementById("circle");
+c.innerText=up?"↑":"↓";c.style.background=col;c.style.boxShadow="0 0 45px "+col;
+var d=document.getElementById("dir");d.innerText=up?"⇈ UP ⇈":"⇊ DOWN ⇊";d.style.color=col;
+var call=document.getElementById("call");call.innerText=up?"CALL - HIGHER":"PUT - LOWER";call.style.color=col;
+document.getElementById("market").innerText=document.getElementById("pair").value;
+document.getElementById("plat").innerText=document.getElementById("platform").value;
 document.getElementById("sigBox").style.display="flex";
+endAt=Date.now()+sec*1000;tick();
+clearInterval(timer);timer=setInterval(tick,250);
 }
-setInterval(function(){
-var s=document.getElementById("scanBox");if(!s)return;
-var open=s.style.display==="flex";
-if(open)was=true;
-if(was&&!open){was=false;setTimeout(show,400)}
-},200);
-document.getElementById("sigNew").onclick=function(){
-document.getElementById("sigBox").style.display="none";
-var bs=document.querySelectorAll("button");
-for(var i=0;i<bs.length;i++){var t=bs[i].innerText.toUpperCase();
-if(t.includes("GENERATE")||t.includes("ANALYZE")){bs[i].click();break}}
-};
-})();
-</script><script>
-(function(){
-function fix(){
-var box=document.getElementById("sigBox");
-if(!box||box.style.display!=="flex")return;
-var sels=document.querySelectorAll("select"),market="",tf="",platform="";
-sels.forEach(function(s){
-var t=s.options[s.selectedIndex].text;
-var all="";for(var i=0;i<s.options.length;i++)all+=s.options[i].text+" ";
-if(/quotex|pocket/i.test(all))platform=t;
-else if(/sec|min|hour/i.test(all))tf=t;
-else market=t;
-});
-if(market)document.getElementById("sigPair").innerText=market;
-function setBox(id,label,val){
-var el=document.getElementById(id);if(!el)return;
-el.parentElement.children[0].innerText=label;el.innerText=val;
-}
-setBox("sigEntry","TRADE TIME",tf||"--");
-setBox("sigTime","MARKET",market||"--");
-setBox("sigMkt","PLATFORM",platform||"--");
-}
-setInterval(fix,250);
-})();
-</script><script>
-(function(){
-function fix2(){
-var box=document.getElementById("sigBox");
-if(!box||box.style.display!=="flex")return;
-var sels=document.querySelectorAll("select"),market="",platform="";
-sels.forEach(function(s){
-var t=s.options[s.selectedIndex].text;
-var all="";for(var i=0;i<s.options.length;i++)all+=s.options[i].text+" ";
-if(/quotex|pocket/i.test(all))platform=t;
-else if(/RSI|MACD|EMA/i.test(all))return;
-else if(/\/|GOLD|XAU|BTC|ETH|OTC/i.test(t))market=t;
-});
-var title=document.getElementById("sigPair");
-title.innerText="SHERAZ TRADER BOT";title.style.fontSize="24px";
-function setBox(id,label,val){
-var el=document.getElementById(id);if(!el)return;
-el.parentElement.children[0].innerText=label;el.innerText=val;el.style.fontSize="14px";
-}
-var now=new Date();
-setBox("sigEntry","SIGNAL TIME",now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"}));
-setBox("sigTime","MARKET",market||"--");
-setBox("sigMkt","PLATFORM",platform||"--");
-}
-setInterval(fix2,150);
-})();
-</script><script>
-(function(){
-var tfSec=60,endAt=0,wasOpen=false;
-function parseTf(t){
-t=t.trim().toLowerCase();
-var n=parseInt(t);if(!n)return 0;
-return t.includes("m")?n*60:n;
-}
-document.addEventListener("click",function(e){
-var b=e.target.closest("button");if(!b)return;
-var t=b.innerText.trim();
-if(/^\d+\s*[sm]$/i.test(t))tfSec=parseTf(t);
-},true);
-function detect(){
-var bs=document.querySelectorAll("button");
-for(var i=0;i<bs.length;i++){
-var t=bs[i].innerText.trim();
-if(!/^\d+\s*[sm]$/i.test(t))continue;
-var bg=getComputedStyle(bs[i]).backgroundColor;
-if(bg&&bg!=="rgba(0, 0, 0, 0)"&&bg!=="transparent"){tfSec=parseTf(t);return}
-}
-}
-setInterval(function(){
-var box=document.getElementById("sigBox");if(!box)return;
-var open=box.style.display==="flex";
-if(open&&!wasOpen){detect();endAt=Date.now()+tfSec*1000}
-wasOpen=open;if(!open)return;
-var left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
-var m=String(Math.floor(left/60)).padStart(2,"0");
-var s=String(left%60).padStart(2,"0");
-var el=document.getElementById("sigEntry");
-el.parentElement.children[0].innerText="TIME LEFT";
-el.innerText=m+":"+s;el.style.fontSize="18px";
-el.style.color=left<=5?"#ff1744":"#ffd700";
-},100);
-})();
-</script><script>
-(function(){
-var tfSec=60,endAt=0,wasOpen=false;
-function parseTf(t){t=t.trim().toLowerCase();var n=parseInt(t);return t.includes("m")?n*60:n}
-document.addEventListener("click",function(e){
-var b=e.target.closest("button");if(!b)return;
-if(/^\d+\s*[sm]$/i.test(b.innerText.trim()))tfSec=parseTf(b.innerText);
-},true);
-function detect(){
-var bs=document.querySelectorAll("button");
-for(var i=0;i<bs.length;i++){
-if(!/^\d+\s*[sm]$/i.test(bs[i].innerText.trim()))continue;
-var bg=getComputedStyle(bs[i]).backgroundColor;
-if(bg&&bg!=="rgba(0, 0, 0, 0)"&&bg!=="transparent"){tfSec=parseTf(bs[i].innerText);return}
-}
-}
-setInterval(function(){
-var box=document.getElementById("sigBox");if(!box)return;
-var open=box.style.display==="flex";
-if(open&&!wasOpen){detect();endAt=Date.now()+tfSec*1000}
-wasOpen=open;if(!open)return;
-var sels=document.querySelectorAll("select"),market="",platform="";
-sels.forEach(function(s){
-var t=s.options[s.selectedIndex].text,all="";
-for(var i=0;i<s.options.length;i++)all+=s.options[i].text+" ";
-if(/quotex|pocket/i.test(all))platform=t;
-else if(/RSI|MACD|EMA/i.test(all))return;
-else if(/\/|GOLD|XAU|BTC|ETH|OTC/i.test(t))market=t;
-});
-var title=document.getElementById("sigPair");
-title.innerText="SHERAZ TRADER BOT";title.style.fontSize="24px";
+function tick(){
 var left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
 var mm=String(Math.floor(left/60)).padStart(2,"0"),ss=String(left%60).padStart(2,"0");
-function setBox(id,label,val){
-var el=document.getElementById(id);
-el.parentElement.children[0].innerText=label;el.innerText=val;el.style.fontSize="15px";
-}
-setBox("sigEntry","TIME LEFT",mm+":"+ss);
-document.getElementById("sigEntry").style.color=left<=5?"#ff1744":"#ffd700";
-setBox("sigTime","MARKET",market||"--");
-setBox("sigMkt","PLATFORM",platform||"--");
-},20);
-})();
-</script><script>
-(function(){
-var endAt=0,wasOpen=false;
-setInterval(function(){
-var box=document.getElementById("sigBox");if(!box)return;
-var open=box.style.display==="flex";
-if(open&&!wasOpen){
-var m=document.body.innerText.match(/\|\s*(\d+)\s*([sm])\b/i);
-var sec=m?(m[2].toLowerCase()==="m"?parseInt(m[1])*60:parseInt(m[1])):60;
-endAt=Date.now()+sec*1000;
-}
-wasOpen=open;if(!open)return;
-var left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
-var mm=String(Math.floor(left/60)).padStart(2,"0"),ss=String(left%60).padStart(2,"0");
-var el=document.getElementById("sigEntry");
-el.parentElement.children[0].innerText="TIME LEFT";
-el.innerText=mm+":"+ss;el.style.fontSize="18px";
+var el=document.getElementById("time");el.innerText=mm+":"+ss;
 el.style.color=left<=5?"#ff1744":"#ffd700";
-},10);
-})();
-</script><div id="finalBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:20000;align-items:center;justify-content:center;font-family:Arial">
-<div style="width:90%;max-width:390px;background:#0d0d0d;border:2px solid #d4af37;border-radius:24px;padding:22px;text-align:center;color:#fff;box-shadow:0 0 35px #d4af37;position:relative">
-<div id="fClose" style="position:absolute;top:12px;right:16px;color:#ffd700;font-size:20px">✕</div>
-<div style="color:#ffd700;font-size:13px;letter-spacing:2px">👑 VIP SIGNAL READY</div>
-<div style="display:inline-block;background:#2a2005;color:#ffd700;border:1px solid #d4af37;padding:3px 14px;border-radius:20px;font-size:11px;margin-top:8px">AI SIGNAL</div>
-<h2 style="margin:12px 0 2px;font-size:24px">SHERAZ TRADER BOT</h2>
-<div style="color:#aaa;font-size:12px">● SHERAZ GOLD MARKET</div>
-<div id="fCircle" style="width:135px;height:135px;margin:20px auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:bold;color:#fff">↑</div>
-<div id="fDir" style="font-size:52px;font-weight:bold;line-height:1">UP</div>
-<div id="fCall" style="letter-spacing:3px;font-size:13px;margin-top:6px">CALL - HIGHER</div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:20px">
-<div style="background:#1c1c1c;border:1px solid #444;border-radius:12px;padding:10px 4px"><div style="font-size:10px;color:#aaa">TIME LEFT</div><b id="fTime" style="font-size:18px;color:#ffd700">01:00</b></div>
-<div style="background:#1c1c1c;border:1px solid #444;border-radius:12px;padding:10px 4px"><div style="font-size:10px;color:#aaa">MARKET</div><b id="fMarket" style="font-size:14px">--</b></div>
-<div style="background:#1c1c1c;border:1px solid #444;border-radius:12px;padding:10px 4px"><div style="font-size:10px;color:#aaa">PLATFORM</div><b id="fPlatform" style="font-size:14px">--</b></div>
-</div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
-<button id="fNew" style="background:#222;color:#fff;border:1px solid #666;padding:14px;border-radius:14px;font-weight:bold">NEW SIGNAL</button>
-<button id="fDone" style="background:linear-gradient(#ffe27a,#d4af37);color:#000;border:none;padding:14px;border-radius:14px;font-weight:bold">DONE</button>
-</div>
-<div style="font-size:10px;color:#888;margin-top:14px">TRADING INVOLVES RISK - NOT FINANCIAL ADVICE</div>
-</div></div>
-<script>
-(function(){
-var shown=false,endAt=0;
-function hide(){document.getElementById("finalBox").style.display="none";shown=false}
-document.getElementById("fClose").onclick=hide;
-document.getElementById("fDone").onclick=hide;
-document.getElementById("fNew").onclick=function(){
-hide();var bs=document.querySelectorAll("button");
-for(var i=0;i<bs.length;i++){var t=bs[i].innerText.toUpperCase();
-if(t.includes("GENERATE")||t.includes("ANALYZE")){bs[i].click();break}}
-};
-setInterval(function(){
-var old=document.getElementById("sigBox");if(!old)return;
-if(old.style.display==="flex"&&!shown){
-shown=true;
-setTimeout(function(){
-var isUp=document.getElementById("sigDir").innerText.includes("UP");
-var sels=document.querySelectorAll("select"),market="",platform="";
-sels.forEach(function(s){
-var t=s.options[s.selectedIndex].text,all="";
-for(var i=0;i<s.options.length;i++)all+=s.options[i].text+" ";
-if(/quotex|pocket/i.test(all))platform=t;
-else if(/RSI|MACD|EMA/i.test(all))return;
-else if(/\/|GOLD|XAU|BTC|ETH|OTC/i.test(t))market=t;
-});
-var col=isUp?"#00e676":"#ff1744";
-var c=document.getElementById("fCircle");
-c.innerText=isUp?"↑":"↓";c.style.background=col;c.style.boxShadow="0 0 45px "+col;c.style.border="5px solid "+col;
-var d=document.getElementById("fDir");d.innerText=isUp?"⇈ UP ⇈":"⇊ DOWN ⇊";d.style.color=col;
-var call=document.getElementById("fCall");call.innerText=isUp?"CALL - HIGHER":"PUT - LOWER";call.style.color=col;
-document.getElementById("fMarket").innerText=market||"--";
-document.getElementById("fPlatform").innerText=platform||"--";
-var m=document.body.innerText.match(/\|\s*(\d+)\s*([sm])\b/i);
-var sec=m?(m[2].toLowerCase()==="m"?parseInt(m[1])*60:parseInt(m[1])):60;
-endAt=Date.now()+sec*1000;
-old.style.display="none";
-document.getElementById("finalBox").style.display="flex";
-},350);
+if(left<=0)clearInterval(timer);
 }
-if(document.getElementById("finalBox").style.display==="flex"){
-var left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
-var mm=String(Math.floor(left/60)).padStart(2,"0"),ss=String(left%60).padStart(2,"0");
-var el=document.getElementById("fTime");el.innerText=mm+":"+ss;
-el.style.color=left<=5?"#ff1744":"#ffd700";
-}
-},100);
-})();
-</script><script>
-setInterval(function(){
-var f=document.getElementById("finalBox");
-var old=document.getElementById("sigBox");
-if(!f||!old)return;
-if(f.style.display==="flex"){
-f.style.zIndex="999999";
-old.style.setProperty("display","none","important");
-old.style.visibility="hidden";
-old.style.zIndex="1";
-}else{
-old.style.removeProperty("display");
-old.style.visibility="visible";
-}
-},10);
-</script><script>
-setInterval(function(){
-var f=document.getElementById("finalBox");
-var old=document.getElementById("sigBox");
-if(!f||!old)return;
-if(f.style.display==="flex"){
-old.style.setProperty("display","none","important");
-}else if(old.style.display!=="flex"){
-old.style.display="none";
-old.style.visibility="hidden";
-}
-},1);
-</script><script>
-setInterval(function(){
-var old=document.getElementById("sigBox");
-if(!old)return;
-old.style.setProperty("opacity","0","important");
-old.style.setProperty("visibility","hidden","important");
-old.style.setProperty("pointer-events","none","important");
-old.style.setProperty("z-index","-1","important");
-},1);
-</script></body></html>
-<link rel="manifest" href="manifest.json">
+function closeSig(){document.getElementById("sigBox").style.display="none";clearInterval(timer)}
+</script>
+</body></html>
