@@ -169,5 +169,31 @@ setBox("sigMkt","PLATFORM",platform||"--");
 }
 setInterval(fix,250);
 })();
+</script><script>
+(function(){
+function fix2(){
+var box=document.getElementById("sigBox");
+if(!box||box.style.display!=="flex")return;
+var sels=document.querySelectorAll("select"),market="",platform="";
+sels.forEach(function(s){
+var t=s.options[s.selectedIndex].text;
+var all="";for(var i=0;i<s.options.length;i++)all+=s.options[i].text+" ";
+if(/quotex|pocket/i.test(all))platform=t;
+else if(/RSI|MACD|EMA/i.test(all))return;
+else if(/\/|GOLD|XAU|BTC|ETH|OTC/i.test(t))market=t;
+});
+var title=document.getElementById("sigPair");
+title.innerText="SHERAZ TRADER BOT";title.style.fontSize="24px";
+function setBox(id,label,val){
+var el=document.getElementById(id);if(!el)return;
+el.parentElement.children[0].innerText=label;el.innerText=val;el.style.fontSize="14px";
+}
+var now=new Date();
+setBox("sigEntry","SIGNAL TIME",now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"}));
+setBox("sigTime","MARKET",market||"--");
+setBox("sigMkt","PLATFORM",platform||"--");
+}
+setInterval(fix2,150);
+})();
 </script></body></html>
 <link rel="manifest" href="manifest.json">
