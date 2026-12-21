@@ -54,5 +54,43 @@ function signal(){result.innerHTML='';let steps=['RSI Check...','MACD Check...',
 let t=setInterval(()=>{scanText.innerText=steps[i++];if(i>=steps.length){clearInterval(t);scanText.innerText='Signal Ready';
 let up=Math.random()>.5,rsi=up?58+Math.floor(Math.random()*18):24+Math.floor(Math.random()*18);
 result.innerHTML=`<span style="color:${up?'#00e676':'#ff1744'}">${up?'UP ↑ CALL':'DOWN ↓ PUT'}</span><br><small>${pair.value} | ${tf}<br>${strategy.value}<br>RSI: ${rsi} | MACD: ${up?'Bullish':'Bearish'} | EMA: ${up?'Up Trend':'Down Trend'}<br>Confidence: ${82+Math.floor(Math.random()*14)}%</small>`}},700)}
+</script><div id="scanBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;font-family:Arial">
+<div style="width:88%;max-width:380px;background:#141007;border:2px solid #d4af37;border-radius:22px;padding:24px;text-align:center;color:#fff;box-shadow:0 0 35px #d4af37">
+<div style="color:#ffd700;font-size:13px;letter-spacing:2px">VIP SIGNAL ENGINE</div>
+<h2 style="color:#ffd700;margin:8px 0">MARKET ANALYSIS</h2>
+<div id="scanCircle" style="width:130px;height:130px;margin:18px auto;border-radius:50%;border:6px solid #333;border-top-color:#ffd700;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:bold;color:#ffd700">0%</div>
+<div id="scanStep" style="font-size:15px;min-height:22px">Scanning Liquidity...</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;font-size:12px">
+<div class="sc" style="background:#241b08;padding:9px;border-radius:10px">Market Structure</div>
+<div class="sc" style="background:#241b08;padding:9px;border-radius:10px">Liquidity Zones</div>
+<div class="sc" style="background:#241b08;padding:9px;border-radius:10px">Momentum Engine</div>
+<div class="sc" style="background:#241b08;padding:9px;border-radius:10px">Volatility Scan</div>
+<div class="sc" style="background:#241b08;padding:9px;border-radius:10px">Trend Confirmation</div>
+<div class="sc" style="background:#241b08;padding:9px;border-radius:10px">Signal Lock</div>
+</div>
+<div style="font-size:11px;color:#aaa;margin-top:14px">SHERAZ GOLD AI BOT</div>
+</div></div>
+<script>
+(function(){
+var busy=false,allow=false;
+var steps=["Scanning Liquidity...","Reading Momentum...","Checking Volatility...","Confirming Trend...","Locking Signal..."];
+document.addEventListener("click",function(e){
+var b=e.target.closest("button");if(!b||allow)return;
+var t=(b.innerText||"").toUpperCase();
+if(!(t.includes("SIGNAL")||t.includes("ANALYZE")||t.includes("GENERATE")))return;
+e.preventDefault();e.stopPropagation();if(busy)return;busy=true;
+var box=document.getElementById("scanBox"),c=document.getElementById("scanCircle"),s=document.getElementById("scanStep");
+var items=document.querySelectorAll(".sc");items.forEach(function(x){x.style.color="#777";x.style.border="1px solid #333"});
+box.style.display="flex";var p=0;
+var iv=setInterval(function(){
+p+=2;if(p>100)p=100;c.innerText=p+"%";c.style.transform="rotate("+(p*3.6)+"deg)";
+s.innerText=steps[Math.min(4,Math.floor(p/22))];
+var n=Math.floor(p/17);items.forEach(function(x,i){if(i<n){x.style.color="#ffd700";x.style.border="1px solid #d4af37"}});
+if(p>=100){clearInterval(iv);s.innerText="SIGNAL LOCKED ✓";
+setTimeout(function(){box.style.display="none";busy=false;allow=true;b.click();allow=false;
+window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})},600)}
+},70);
+},true);
+})();
 </script></body></html>
 <link rel="manifest" href="manifest.json">
