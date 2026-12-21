@@ -373,4 +373,63 @@ card.scrollIntoView({behavior:"smooth",block:"center"});
 .catch(function(){card.innerHTML="<div style='text-align:center;padding:10px;color:#ff5252;font-weight:bold'>❌ Live data nahi aaya, dobara dabao</div>"});
 },true);
 })();
+</script><script>
+(function(){
+var btns=document.querySelectorAll("button"),gen=null;
+for(var i=0;i<btns.length;i++){if(btns[i].innerText.indexOf("GENERATE")>-1)gen=btns[i]}
+if(!gen)return;
+var CUR={EUR:"EURUSDT",GBP:"GBPUSDT",AUD:"AUDUSDT",TRY:"TRYUSDT",BRL:"BRLUSDT",MXN:"MXNUSDT",ZAR:"ZARUSDT",ARS:"ARSUSDT",NGN:"NGNUSDT",PLN:"PLNUSDT",CZK:"CZKUSDT",RON:"RONUSDT",UAH:"UAHUSDT",IDR:"IDRUSDT",COP:"COPUSDT"};
+var card=document.querySelector(".card");
+function ema(a,p){var k=2/(p+1),e=a[0];for(var i=1;i<a.length;i++)e=a[i]*k+e*(1-k);return e}
+function rsi(a){var g=0,l=0;for(var i=a.length-14;i<a.length;i++){var d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}if(l===0)return 100;return 100-(100/(1+g/l))}
+function klines(sym){
+if(!sym)return Promise.resolve(null);
+return fetch("https://api.binance.com/api/v3/klines?symbol="+sym+"&interval=1m&limit=100")
+.then(function(r){return r.json()})
+.then(function(d){return d.map(function(x){return parseFloat(x[4])})});
+}
+gen.addEventListener("click",function(ev){
+var sels=document.querySelectorAll("select"),pair=sels[0]?sels[0].value:"";
+if(pair.indexOf("OTC")>-1||pair.indexOf("/")<0)return;
+var parts=pair.split("/"),base=parts[0].trim(),quote=parts[1].trim();
+if(base.length!==3||quote.length!==3)return;
+if(base!=="USD"&&!CUR[base])return;
+if(quote!=="USD"&&!CUR[quote])return;
+ev.stopImmediatePropagation();ev.preventDefault();
+var tf="1m",all=document.querySelectorAll("button");
+for(var i=0;i<all.length;i++){if(/^(5s|10s|15s|30s|1m)$/.test(all[i].innerText.trim())&&all[i].className.indexOf("on")>-1)tf=all[i].innerText.trim()}
+card.style.display="block";
+card.innerHTML="<div style='text-align:center;padding:10px;color:#ffd700;font-weight:bold'>⏳ Live Analysis ho raha hai...</div>";
+Promise.all([klines(CUR[base]),klines(CUR[quote])])
+.then(function(res){
+var b=res[0],q=res[1],c=[];
+for(var i=0;i<100;i++){
+var bv=b?b[i]:1,qv=q?q[i]:1;
+c.push(bv/qv);
+}
+var price=c[c.length-1],e9=ema(c.slice(-40),9),e21=ema(c.slice(-60),21);
+var r=rsi(c),macd=ema(c.slice(-60),12)-ema(c.slice(-60),26);
+var score=0;
+score+=e9>e21?1:-1;
+if(r>55&&r<70)score++;else if(r<45&&r>30)score--;else if(r>=70)score--;else if(r<=30)score++;
+score+=macd>0?1:-1;
+var dir,arrow,color,conf;
+if(score>=2){dir="CALL";arrow="⬆";color="#00e676";conf=score===3?92:84}
+else if(score<=-2){dir="PUT";arrow="⬇";color="#ff5252";conf=score===-3?92:84}
+else{dir="NO TRADE";arrow="➖";color="#ffd700";conf=55}
+var now=new Date(),time=now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+card.innerHTML=
+"<div style='text-align:center;padding:6px 4px'>"+
+"<div style='color:#ffd700;font-size:20px;font-weight:bold'>"+pair+"</div>"+
+"<div style='color:#aaa;font-size:13px;margin-top:4px'>Live Price: "+price.toFixed(5)+" · Timeframe: "+tf+"</div>"+
+"<div style='font-size:52px;font-weight:bold;color:"+color+";margin:12px 0 2px'>"+arrow+" "+dir+"</div>"+
+"<div style='color:#eee;font-size:15px'>Confidence: <b style='color:#ffd700'>"+conf+"%</b></div>"+
+"<div style='color:#aaa;font-size:13px;margin-top:6px'>Entry Time: "+time+"</div>"+
+"<div style='color:#888;font-size:12px;margin-top:10px'>RSI "+r.toFixed(1)+" · EMA "+(e9>e21?"UP":"DOWN")+" · MACD "+(macd>0?"Positive":"Negative")+"</div>"+
+"</div>";
+card.scrollIntoView({behavior:"smooth",block:"center"});
+})
+.catch(function(){card.innerHTML="<div style='text-align:center;padding:10px;color:#ff5252;font-weight:bold'>❌ Live data nahi aaya, dobara dabao</div>"});
+},true);
+})();
 </script></html>
