@@ -231,5 +231,48 @@ el.innerText=m+":"+s;el.style.fontSize="18px";
 el.style.color=left<=5?"#ff1744":"#ffd700";
 },100);
 })();
+</script><script>
+(function(){
+var tfSec=60,endAt=0,wasOpen=false;
+function parseTf(t){t=t.trim().toLowerCase();var n=parseInt(t);return t.includes("m")?n*60:n}
+document.addEventListener("click",function(e){
+var b=e.target.closest("button");if(!b)return;
+if(/^\d+\s*[sm]$/i.test(b.innerText.trim()))tfSec=parseTf(b.innerText);
+},true);
+function detect(){
+var bs=document.querySelectorAll("button");
+for(var i=0;i<bs.length;i++){
+if(!/^\d+\s*[sm]$/i.test(bs[i].innerText.trim()))continue;
+var bg=getComputedStyle(bs[i]).backgroundColor;
+if(bg&&bg!=="rgba(0, 0, 0, 0)"&&bg!=="transparent"){tfSec=parseTf(bs[i].innerText);return}
+}
+}
+setInterval(function(){
+var box=document.getElementById("sigBox");if(!box)return;
+var open=box.style.display==="flex";
+if(open&&!wasOpen){detect();endAt=Date.now()+tfSec*1000}
+wasOpen=open;if(!open)return;
+var sels=document.querySelectorAll("select"),market="",platform="";
+sels.forEach(function(s){
+var t=s.options[s.selectedIndex].text,all="";
+for(var i=0;i<s.options.length;i++)all+=s.options[i].text+" ";
+if(/quotex|pocket/i.test(all))platform=t;
+else if(/RSI|MACD|EMA/i.test(all))return;
+else if(/\/|GOLD|XAU|BTC|ETH|OTC/i.test(t))market=t;
+});
+var title=document.getElementById("sigPair");
+title.innerText="SHERAZ TRADER BOT";title.style.fontSize="24px";
+var left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+var mm=String(Math.floor(left/60)).padStart(2,"0"),ss=String(left%60).padStart(2,"0");
+function setBox(id,label,val){
+var el=document.getElementById(id);
+el.parentElement.children[0].innerText=label;el.innerText=val;el.style.fontSize="15px";
+}
+setBox("sigEntry","TIME LEFT",mm+":"+ss);
+document.getElementById("sigEntry").style.color=left<=5?"#ff1744":"#ffd700";
+setBox("sigTime","MARKET",market||"--");
+setBox("sigMkt","PLATFORM",platform||"--");
+},20);
+})();
 </script></body></html>
 <link rel="manifest" href="manifest.json">
