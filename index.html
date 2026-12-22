@@ -655,4 +655,25 @@ break;
 }
 }
 })();
+</script><script>
+(function(){
+var links=document.querySelectorAll("a");
+for(var i=0;i<links.length;i++){
+var t=links[i].innerText||"";
+if(t.indexOf("CONTACT ADMIN")>-1){
+links[i].href="https://t.me/SherazTraderGold";
+}
+if(t.indexOf("DEPOSIT IN QUOTEX")>-1){
+var els=links[i].querySelectorAll("*");
+for(var j=0;j<els.length;j++){
+if(els[j].children.length===0&&els[j].innerText.trim()==="DEPOSIT IN QUOTEX"){
+els[j].innerText="DEPOSIT $30";
+}
+if(els[j].children.length===0&&els[j].innerText.trim()==="To activate your bot license"){
+els[j].innerText="In Quotex to activate license";
+}
+}
+}
+}
+})();
 </script></html>
