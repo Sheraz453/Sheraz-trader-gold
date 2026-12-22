@@ -539,4 +539,60 @@ alert("Live data nahi aaya, dobara dabao");
 });
 },true);
 })();
+</script><script>
+(function(){
+var USERS={
+"sheraz":"69f7b566",
+"user1":"91a3a5e2","user2":"3c8fa0df","user3":"47e9d5bd","user4":"bb408c98","user5":"a93e492c",
+"user6":"0f1fa386","user7":"fec87882","user8":"e8c01973","user9":"dc391144","user10":"3cf69203",
+"user11":"fea878b1","user12":"01259a48","user13":"18edc29e","user14":"5a1a8310","user15":"1cba4702",
+"user16":"529affd6","user17":"336cc419","user18":"01ffe503","user19":"8cbcb670","user20":"e070aa7f",
+"user21":"1870252c","user22":"bdb92425","user23":"2cb6c0a2","user24":"4aa80f55","user25":"7e080548",
+"user26":"3a0adfca","user27":"9500c412","user28":"b42d917f","user29":"731dfef9","user30":"367bd35c",
+"user31":"f86a3ed9","user32":"2ce374c3","user33":"4d1322f5","user34":"31ac14da","user35":"3e934395",
+"user36":"012390cf","user37":"4378ca78","user38":"e92d6ef3","user39":"3ca906be","user40":"e14823ad",
+"user41":"3a34bdb0","user42":"3e34c3fc","user43":"ee7bef2a","user44":"9f7a3066","user45":"c3301160",
+"user46":"8740fbe3","user47":"f96801d5","user48":"fb99e991","user49":"df8f5f45","user50":"22119cdd"
+};
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return ("0000000"+h.toString(16)).slice(-8)}
+var ov=document.createElement("div");
+ov.style.cssText="position:fixed;inset:0;background:#0a0a0a;z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial";
+ov.innerHTML=
+"<div style='width:100%;max-width:340px;background:#141414;border:1px solid #ffd700;border-radius:16px;padding:26px 22px;text-align:center'>"+
+"<div style='font-size:44px'>👑</div>"+
+"<div style='color:#ffd700;font-size:22px;font-weight:bold;margin:6px 0 2px'>SHERAZ TRADER GOLD</div>"+
+"<div style='color:#aaa;font-size:13px;margin-bottom:20px'>Login karke bot use karo</div>"+
+"<input id='lgId' placeholder='Apni ID likho' style='width:100%;box-sizing:border-box;padding:13px;margin-bottom:12px;border-radius:10px;border:1px solid #333;background:#1e1e1e;color:#fff;font-size:16px'>"+
+"<input id='lgPass' type='password' placeholder='Password likho' style='width:100%;box-sizing:border-box;padding:13px;margin-bottom:14px;border-radius:10px;border:1px solid #333;background:#1e1e1e;color:#fff;font-size:16px'>"+
+"<div id='lgErr' style='color:#ff5252;font-size:13px;min-height:18px;margin-bottom:8px'></div>"+
+"<button id='lgBtn' style='width:100%;padding:14px;border:none;border-radius:10px;background:#ffd700;color:#000;font-size:17px;font-weight:bold'>LOGIN</button>"+
+"<div style='color:#777;font-size:12px;margin-top:16px'>ID password ke liye admin se rabta karo</div>"+
+"</div>";
+document.body.appendChild(ov);
+document.body.style.overflow="hidden";
+var out=document.createElement("button");
+out.innerText="LOGOUT";
+out.style.cssText="position:fixed;top:10px;right:10px;z-index:999998;background:#222;color:#ffd700;border:1px solid #ffd700;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:bold;display:none";
+document.body.appendChild(out);
+out.onclick=function(){localStorage.removeItem("stgLogin");location.reload()};
+function openBot(){
+ov.style.display="none";
+document.body.style.overflow="";
+out.style.display="block";
+}
+if(localStorage.getItem("stgLogin")==="yes")openBot();
+document.getElementById("lgBtn").onclick=function(){
+var id=document.getElementById("lgId").value.trim().toLowerCase();
+var pass=document.getElementById("lgPass").value;
+if(USERS[id]&&USERS[id]===hash(pass)){
+localStorage.setItem("stgLogin","yes");
+openBot();
+}else{
+document.getElementById("lgErr").innerText="❌ ID ya password ghalat hai";
+}
+};
+document.getElementById("lgPass").addEventListener("keydown",function(e){
+if(e.key==="Enter")document.getElementById("lgBtn").click();
+});
+})();
 </script></html>
