@@ -836,3 +836,115 @@ panel.innerHTML=
 '<select id="setLive" style="width:100%;padding:14px;margin:6px 0 18px;border-radius:12px;background:#111;color:#fff;border:1px solid #8a6d1c"><option value="on">ON</option><option value="off">OFF</option></select>'+
 
 '<button id="setSave" style="width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(#f3</html>
+<script>
+// ===== FINAL SIGNAL: RSI+EMA+VOLUME+5m+MACD+BOLLINGER =====
+(function(){
+function symOf(p){
+  p=p.replace("(OTC)","").trim().toUpperCase();
+  if(p.indexOf("BTC")>-1||p.indexOf("BITCOIN")>-1)return "BTCUSDT";
+  if(p.indexOf("ETH")>-1)return "ETHUSDT";
+  if(p.indexOf("GOLD")>-1)return "PAXGUSDT";
+  var m={"EUR/USD":"EURUSDT","GBP/USD":"GBPUSDT","AUD/USD":"AUDUSDT","NZD/USD":"NZDUSDT","USD/JPY":"USDJPY","USD/CAD":"USDCAD","USD/CHF":"USDCHF","EUR/GBP":"EURGBP","EUR/JPY":"EURJPY","GBP/JPY":"GBPJPY"};
+  return m[p]||"BTCUSDT";
+}
+function ema(a,n){var k=2/(n+1),e=a[0];for(var i=1;i<a.length;i++)e=a[i]*k+e*(1-k);return e}
+function emaS(a,n){var k=2/(n+1),e=a[0],o=[e];for(var i=1;i<a.length;i++){e=a[i]*k+e*(1-k);o.push(e)}return o}
+function rsi(c,n){var g=0,l=0;for(var i=c.length-n;i<c.length;i++){var d=c[i]-c[i-1];if(d>0)g+=d;else l-=d}return l===0?100:100-(100/(1+(g/n)/(l/n)))}
+function macdH(c){var e12=emaS(c,12),e26=emaS(c,26),line=[];for(var i=0;i<c.length;i++)line.push(e12[i]-e26[i]);var s=emaS(line,9);return line[line.length-1]-s[s.length-1]}
+function bb(c){var last=c.slice(-20),mean=last.reduce(function(a,b){return a+b},0)/20;var sd=Math.sqrt(last.reduce(function(a,b){return a+(b-mean)*(b-mean)},0)/20);return{upper:mean+2*sd,lower:mean-2*sd}}
+
+// History box
+var histBox=document.createElement("div");
+histBox.style.cssText="margin:12px 0;padding:12px;border:1px solid #8a6d1c;border-radius:14px;background:#0a0800;color:#fff;font-size:13px";
+histBox.innerHTML="<b style='color:#ffd700'>📜 SIGNAL HISTORY</b><div id='histList' style='margin-top:8px;color:#ccc'>Abhi koi signal nahi</div>";
+var box=document.querySelector(".box");
+if(box&&box.parentNode)box.parentNode.insertBefore(histBox,box.nextSibling);
+function showHist(){
+  var h=JSON.parse(localStorage.getItem("stbHist")||"[]");if(!h.length)return;
+  var wins=h.filter(function(x){return x.result==="WIN"}).length;
+  var done=h.filter(function(x){return x.result!=="WAIT"}).length;
+  var html="<b style='color:#ffd700'>Win Rate: "+(done?Math.round(wins/done*100):0)+"% ("+wins+"/"+done+")</b><br>";
+  h.slice(0,8).forEach(function(x){
+    var col=x.result==="WIN"?"#00e676":(x.result==="LOSS"?"#ff5252":"#ffd700");
+    html+="<div style='padding:6px 0;border-bottom:1px solid #333'>"+x.time+" | "+x.pair+" | "+x.dir+" | "+x.strength+"% | <b style='color:"+col+"'>"+x.result+"</b></div>";
+  });
+  document.getElementById("histList").innerHTML=html;
+}
+showHist();
+
+generate=function(){
+  var pair=document.getElementById("pair").value,sym=symOf(pair);
+  var scan=document.getElementById("scanBox"),txt=document.getElementById("scanText");
+  document.getElementById("scanPair").innerText=pair+" ("+sym+")";
+  scan.style.display="flex";txt.innerText="Sab Indicators Check...";
+  Promise.all([
+    fetch("https://api.binance.com/api/v3/klines?symbol="+sym+"&interval=1m&limit=100").then(function(r){return r.json()}),
+    fetch("https://api.binance.com/api/v3/klines?symbol="+sym+"&interval=5m&limit=100").then(function(r){return r.json()})
+  ]).then(function(res){
+    var c1=res[0].map(function(x){return parseFloat(x[4])});
+    var v1=res[0].map(function(x){return parseFloat(x[5])});
+    var c5=res[1].map(function(x){return parseFloat(x[4])});
+    var price=c1[c1.length-1],r=rsi(c1,14);
+    var trend5=ema(c5.slice(-30),9)>ema(c5.slice(-30),21);
+    var trend1=ema(c1.slice(-30),9)>ema(c1.slice(-30),21);
+    var hist=macdH(c1),band=bb(c1);
+    var volHigh=v1[v1.length-2]>(v1.slice(-22,-2).reduce(function(a,b){return a+b},0)/20);
+
+    var score=0;
+    score+=trend5?1:-1;
+    score+=trend1?1:-1;
+    score+=hist>0?1:-1;
+    if(r>55)score++;else if(r<45)score--;
+    if(price<band.lower)score++;
+    if(price>band.upper)score--;
+    if(volHigh)score+=score>0?1:-1;
+
+    var strength=Math.min(95,Math.round(Math.abs(score)/6*100));
+    var up=score>0;
+    var noTrade=Math.abs(score)<=1||(!volHigh&&Math.abs(score)<=2)||(r>75&&up)||(r<25&&!up);
+
+    txt.innerText="RSI "+r.toFixed(0)+" | 5m "+(trend5?"UP":"DOWN")+" | VOL "+(volHigh?"HIGH":"LOW");
+    setTimeout(function(){
+      scan.style.display="none";
+      if(noTrade){
+        showSig("#888","✕","NO TRADE","Kamzor Signal | RSI "+r.toFixed(0)+" | Strength "+strength+"%",pair,price);
+      }else{
+        showSig(up?"#00e676":"#ff1744",up?"↑":"↓",up?"⇈ UP ⇈":"⇊ DOWN ⇊",
+          (up?"CALL":"PUT")+" | Strength "+strength+"% | RSI "+r.toFixed(0)+" | VOL "+(volHigh?"HIGH":"LOW"),pair,price);
+        saveHist(up,pair,price,strength,sym);
+      }
+    },900);
+  }).catch(function(){
+    txt.innerText="Network Error, Dobara Try Karo";
+    setTimeout(function(){scan.style.display="none"},1500);
+  });
+};
+
+function showSig(col,arrow,dirText,callText,pair,price){
+  var c=document.getElementById("circle");
+  c.innerText=arrow;c.style.background=col;c.style.boxShadow="0 0 45px "+col;
+  var d=document.getElementById("dir");d.innerText=dirText;d.style.color=col;
+  var call=document.getElementById("call");call.innerText=callText;call.style.color=col;
+  document.getElementById("market").innerText=pair;
+  document.getElementById("plat").innerText=price;
+  document.getElementById("sigBox").style.display="flex";
+  endAt=Date.now()+sec*1000;tick();
+  clearInterval(timer);timer=setInterval(tick,250);
+}
+function saveHist(up,pair,price,strength,sym){
+  var h=JSON.parse(localStorage.getItem("stbHist")||"[]");
+  h.unshift({time:new Date().toLocaleTimeString(),pair:pair,dir:up?"UP":"DOWN",strength:strength,result:"WAIT"});
+  localStorage.setItem("stbHist",JSON.stringify(h.slice(0,30)));showHist();
+  setTimeout(function(){
+    fetch("https://api.binance.com/api/v3/ticker/price?symbol="+sym)
+    .then(function(x){return x.json()})
+    .then(function(d){
+      var now=parseFloat(d.price);
+      var hh=JSON.parse(localStorage.getItem("stbHist")||"[]");
+      if(hh[0])hh[0].result=(up?now>price:now<price)?"WIN":"LOSS";
+      localStorage.setItem("stbHist",JSON.stringify(hh));showHist();
+    });
+  },sec*1000);
+}
+})();
+</script>
