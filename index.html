@@ -748,4 +748,91 @@ function showRealSignal(up,pair,price,rsi,volHigh){
   endAt=Date.now()+sec*1000;tick();
   clearInterval(timer);timer=setInterval(tick,250);
 }
-    </script></html>
+    </script><script>
+// ===== SETTINGS: Sound, Language, Theme, API Key, Live Price =====
+(function(){
+var S=JSON.parse(localStorage.getItem("stbSettings")||'{"sound":"on","lang":"en","theme":"dark","apiSite":"Binance","apiKey":"","live":"on"}');
+function save(){localStorage.setItem("stbSettings",JSON.stringify(S))}
+
+// Live Price wali patti
+var liveBox=document.createElement("div");
+liveBox.id="livePriceBox";
+liveBox.style.cssText="text-align:center;color:#ffd700;font-weight:bold;font-size:17px;margin:10px 0;padding:10px;border:1px solid #8a6d1c;border-radius:12px;background:#0a0800";
+liveBox.innerText="LIVE PRICE: --";
+var sub=document.querySelector(".sub");
+if(sub&&sub.parentNode)sub.parentNode.insertBefore(liveBox,sub.nextSibling);
+
+function symbolOf(p){
+  p=p.replace("(OTC)","").trim().toUpperCase();
+  if(p.indexOf("BTC")>-1||p.indexOf("BITCOIN")>-1)return "BTCUSDT";
+  if(p.indexOf("ETH")>-1)return "ETHUSDT";
+  if(p.indexOf("GOLD")>-1)return "PAXGUSDT";
+  var m={"EUR/USD":"EURUSDT","GBP/USD":"GBPUSDT","AUD/USD":"AUDUSDT","NZD/USD":"NZDUSDT","USD/JPY":"USDJPY","USD/CAD":"USDCAD","USD/CHF":"USDCHF"};
+  return m[p]||"BTCUSDT";
+}
+function updateLive(){
+  if(S.live!=="on"){liveBox.style.display="none";return}
+  liveBox.style.display="block";
+  var pair=document.getElementById("pair").value;
+  var sym=symbolOf(pair);
+  fetch("https://api.binance.com/api/v3/ticker/price?symbol="+sym)
+  .then(function(r){return r.json()})
+  .then(function(d){liveBox.innerText="● LIVE  "+pair+"  :  "+parseFloat(d.price)})
+  .catch(function(){liveBox.innerText="LIVE PRICE: Network Error"});
+}
+setInterval(updateLive,2000);updateLive();
+document.getElementById("pair").addEventListener("change",updateLive);
+
+// Theme + Language
+function apply(){
+  document.body.style.filter=S.theme==="light"?"invert(1) hue-rotate(180deg)":"none";
+  document.getElementById("gen").innerText=S.lang==="ur"?"⚡ SIGNAL BANAO":"⚡ GENERATE SIGNAL";
+  updateLive();
+}
+
+// Sound: signal aye to beep
+var lastShow="none";
+setInterval(function(){
+  var box=document.getElementById("sigBox");
+  var now=box.style.display;
+  if(now==="flex"&&lastShow!=="flex"&&S.sound==="on"){
+    try{
+      var ctx=new (window.AudioContext||window.webkitAudioContext)();
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);
+      o.frequency.value=880;g.gain.value=0.15;
+      o.start();o.stop(ctx.currentTime+0.35);
+    }catch(e){}
+  }
+  lastShow=now;
+},300);
+
+// Settings button + panel
+var btn=document.createElement("button");
+btn.innerText="⚙️ Settings";
+btn.style.cssText="position:fixed;right:14px;bottom:14px;z-index:60000;padding:13px 18px;border:none;border-radius:24px;background:linear-gradient(#f3d97b,#d4af37);color:#000;font-weight:bold;font-size:15px;box-shadow:0 0 18px rgba(212,175,55,.7)";
+document.body.appendChild(btn);
+
+var panel=document.createElement("div");
+panel.style.cssText="display:none;position:fixed;inset:0;z-index:60001;background:rgba(0,0,0,.95);overflow-y:auto;padding:22px 16px;font-family:Arial;color:#fff";
+panel.innerHTML=
+'<div style="max-width:420px;margin:0 auto;background:#0d0d0d;border:1.5px solid #d4af37;border-radius:22px;padding:20px">'+
+'<h2 style="text-align:center;color:#ffd700;margin:4px 0 18px">⚙️ BOT SETTINGS</h2>'+
+
+'<label style="color:#ffd700">1. Sound</label>'+
+'<select id="setSound" style="width:100%;padding:14px;margin:6px 0 14px;border-radius:12px;background:#111;color:#fff;border:1px solid #8a6d1c"><option value="on">ON</option><option value="off">OFF</option></select>'+
+
+'<label style="color:#ffd700">2. Language</label>'+
+'<select id="setLang" style="width:100%;padding:14px;margin:6px 0 14px;border-radius:12px;background:#111;color:#fff;border:1px solid #8a6d1c"><option value="en">English</option><option value="ur">Urdu</option></select>'+
+
+'<label style="color:#ffd700">3. Theme</label>'+
+'<select id="setTheme" style="width:100%;padding:14px;margin:6px 0 14px;border-radius:12px;background:#111;color:#fff;border:1px solid #8a6d1c"><option value="dark">Dark</option><option value="light">Light</option></select>'+
+
+'<label style="color:#ffd700">4. API Key (marzi hai)</label>'+
+'<select id="setApiSite" style="width:100%;padding:14px;margin:6px 0 8px;border-radius:12px;background:#111;color:#fff;border:1px solid #8a6d1c"><option>Binance</option><option>Twelve Data</option><option>Alpha Vantage</option></select>'+
+'<input id="setApiKey" placeholder="Apni API Key yahan lagao" style="width:100%;box-sizing:border-box;padding:14px;margin:0 0 14px;border-radius:12px;background:#111;color:#fff;border:1px solid #8a6d1c">'+
+
+'<label style="color:#ffd700">5. Live Price</label>'+
+'<select id="setLive" style="width:100%;padding:14px;margin:6px 0 18px;border-radius:12px;background:#111;color:#fff;border:1px solid #8a6d1c"><option value="on">ON</option><option value="off">OFF</option></select>'+
+
+'<button id="setSave" style="width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(#f3</html>
