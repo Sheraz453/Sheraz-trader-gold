@@ -676,4 +676,76 @@ els[j].innerText="In Quotex to activate license";
 }
 }
 })();
-</script></html>
+</script><script>
+// ===== REAL MARKET DATA + RSI + EMA + VOLUME =====
+function pairToSymbol(p){
+  p=p.replace("(OTC)","").trim().toUpperCase();
+  if(p.indexOf("BTC")>-1||p.indexOf("BITCOIN")>-1)return "BTCUSDT";
+  if(p.indexOf("ETH")>-1||p.indexOf("EREUM")>-1)return "ETHUSDT";
+  if(p.indexOf("GOLD")>-1)return "PAXGUSDT";
+  if(p.indexOf("SILVER")>-1)return "XAGUSDT";
+  var m={"EUR/USD":"EURUSDT","GBP/USD":"GBPUSDT","AUD/USD":"AUDUSDT","NZD/USD":"NZDUSDT","USD/JPY":"USDJPY","USD/CAD":"USDCAD","USD/CHF":"USDCHF","EUR/GBP":"EURGBP","EUR/JPY":"EURJPY","GBP/JPY":"GBPJPY"};
+  if(m[p])return m[p];
+  return "BTCUSDT";
+}
+function emaArr(a,n){var k=2/(n+1),e=a[0],out=[e];for(var i=1;i<a.length;i++){e=a[i]*k+e*(1-k);out.push(e)}return out}
+function rsiCalc(c,n){
+  var g=0,l=0;
+  for(var i=c.length-n;i<c.length;i++){var d=c[i]-c[i-1];if(d>0)g+=d;else l-=d}
+  if(l===0)return 100;
+  return 100-(100/(1+(g/n)/(l/n)));
+}
+// Purana random wala generate band, naya asal wala
+generate=function(){
+  var pair=document.getElementById("pair").value;
+  var sym=pairToSymbol(pair);
+  var scan=document.getElementById("scanBox"),txt=document.getElementById("scanText");
+  document.getElementById("scanPair").innerText=pair+"  ("+sym+")";
+  scan.style.display="flex";
+  txt.innerText="Real Data Le Raha Hai...";
+  var interval=sec>=60?"1m":(sec>=30?"1m":"1m");
+  fetch("https://api.binance.com/api/v3/klines?symbol="+sym+"&interval="+interval+"&limit=100")
+  .then(function(r){return r.json()})
+  .then(function(k){
+    var closes=k.map(function(x){return parseFloat(x[4])});
+    var vols=k.map(function(x){return parseFloat(x[5])});
+    var price=closes[closes.length-1];
+    var rsi=rsiCalc(closes,14);
+    var e9=emaArr(closes,9),e21=emaArr(closes,21);
+    var emaUp=e9[e9.length-1]>e21[e21.length-1];
+    var lastVol=vols[vols.length-2];
+    var avgVol=vols.slice(-22,-2).reduce(function(a,b){return a+b},0)/20;
+    var volHigh=lastVol>avgVol;
+    var score=0;
+    if(rsi>55)score++; if(rsi<45)score--;
+    if(emaUp)score++; else score--;
+    if(closes[closes.length-1]>closes[closes.length-2])score++; else score--;
+    // Volume kam ho to signal kamzor
+    if(!volHigh)score=score>0?score-1:score+1;
+    var up=score>=0;
+    txt.innerText="RSI "+rsi.toFixed(1)+" | Volume "+(volHigh?"HIGH ✓":"LOW ✕");
+    setTimeout(function(){
+      scan.style.display="none";
+      showRealSignal(up,pair,price,rsi,volHigh);
+    },900);
+  })
+  .catch(function(){
+    txt.innerText="Network Error, Dobara Try Karo";
+    setTimeout(function(){scan.style.display="none"},1500);
+  });
+};
+function showRealSignal(up,pair,price,rsi,volHigh){
+  var col=up?"#00e676":"#ff1744";
+  var c=document.getElementById("circle");
+  c.innerText=up?"↑":"↓";c.style.background=col;c.style.boxShadow="0 0 45px "+col;
+  var d=document.getElementById("dir");d.innerText=up?"⇈ UP ⇈":"⇊ DOWN ⇊";d.style.color=col;
+  var call=document.getElementById("call");
+  call.innerText=(up?"CALL - HIGHER":"PUT - LOWER")+" | RSI "+rsi.toFixed(0)+" | VOL "+(volHigh?"HIGH":"LOW");
+  call.style.color=col;
+  document.getElementById("market").innerText=pair;
+  document.getElementById("plat").innerText=price;
+  document.getElementById("sigBox").style.display="flex";
+  endAt=Date.now()+sec*1000;tick();
+  clearInterval(timer);timer=setInterval(tick,250);
+}
+    </script></html>
